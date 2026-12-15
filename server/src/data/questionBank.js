@@ -1,0 +1,98 @@
+module.exports = [
+  {
+    id: 'technical-1',
+    category: 'Technical',
+    question: 'How do you investigate a slow API endpoint?',
+    guidance: 'Explain how you measure latency, inspect logs and database queries, isolate bottlenecks, and verify a change.',
+  },
+  {
+    id: 'technical-2',
+    category: 'Technical',
+    question: 'What is the difference between authentication and authorization?',
+    guidance: 'Authentication verifies identity; authorization determines what that identity may access.',
+  },
+  {
+    id: 'hr-1',
+    category: 'HR',
+    question: 'Tell me about a project you are proud of.',
+    guidance: 'Describe the situation, your contribution, the result, and what you learned.',
+  },
+  {
+    id: 'hr-2',
+    category: 'HR',
+    question: 'What kind of work environment helps you do your best work?',
+    guidance: 'Connect your preferences to examples of collaboration, ownership, and communication.',
+  },
+  {
+    id: 'aptitude-1',
+    category: 'Aptitude',
+    question: 'A product costs 800 after a 20% discount. What was its original price?',
+    guidance: 'The discounted price is 80% of the original: 800 ÷ 0.8 = 1000.',
+  },
+  {
+    id: 'aptitude-2',
+    category: 'Aptitude',
+    question: 'A team completes a task in 12 days. How long would 3 equally productive teams take?',
+    guidance: 'Total work is 12 team-days; three teams take 12 ÷ 3 = 4 days.',
+  },
+  {
+    id: 'programming-1',
+    category: 'Programming',
+    question: 'How would you detect a palindrome in a string?',
+    guidance: 'Normalize the input, then compare it with its reverse or use two pointers from both ends.',
+  },
+  {
+    id: 'programming-2',
+    category: 'Programming',
+    question: 'What is the purpose of unit tests?',
+    guidance: 'They verify small units of behavior and help catch regressions quickly and deterministically.',
+  },
+  {
+    id: 'sql-1',
+    category: 'Database & SQL',
+    question: 'What is the difference between INNER JOIN and LEFT JOIN?',
+    guidance: 'INNER JOIN keeps matching rows; LEFT JOIN keeps every left-side row and fills unmatched right-side columns with null.',
+  },
+  {
+    id: 'sql-2',
+    category: 'Database & SQL',
+    question: 'When would you add an index to a database column?',
+    guidance: 'Use an index for frequently filtered, joined, or sorted columns, while accounting for write and storage costs.',
+  },
+  {
+    id: 'oop-1',
+    category: 'OOP',
+    question: 'Explain encapsulation and why it is useful.',
+    guidance: 'Encapsulation protects internal state behind a public interface and keeps invariants in one place.',
+  },
+  {
+    id: 'oop-2',
+    category: 'OOP',
+    question: 'What is polymorphism?',
+    guidance: 'Different implementations can be used through a shared interface or base type.',
+  },
+  {
+    id: 'dsa-1',
+    category: 'Data Structures & Algorithms',
+    question: 'How would you find a pair of numbers that sum to a target?',
+    guidance: 'A hash set gives an O(n) expected-time solution by checking the complement as each value is visited.',
+  },
+  {
+    id: 'dsa-2',
+    category: 'Data Structures & Algorithms',
+    question: 'When would you use a queue instead of a stack?',
+    guidance: 'A queue is first-in, first-out and suits scheduling or breadth-first traversal; a stack is last-in, first-out.',
+  },
+  {
+    id: 'company-1',
+    category: 'Company Preparation',
+    question: 'Why are you interested in this company and role?',
+    guidance: 'Use specific facts about the team, product, or role and connect them to your experience and goals.',
+  },
+  {
+    id: 'company-2',
+    category: 'Company Preparation',
+    question: 'What would you like to learn about this team?',
+    guidance: 'Prepare questions about team goals, collaboration, success measures, and the first few months.',
+  },
+];
