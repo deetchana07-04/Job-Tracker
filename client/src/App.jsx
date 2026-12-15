@@ -15,6 +15,7 @@ import AdminListingsPage from './components/AdminListingsPage.jsx';
 import AdminLoginPage from './admin/AdminLoginPage.jsx';
 import AdminSignupPage from './admin/AdminSignupPage.jsx';
 import AdminApp from './admin/AdminApp.jsx';
+import { getTestCredentials } from './testCredentials.js';
 
 const NAVIGATION = [
   ['dashboard', 'Dashboard'],
@@ -37,6 +38,7 @@ export default function App() {
   const [authAttempt, setAuthAttempt] = useState(0);
   const [page, setPage] = useState('dashboard');
   const [logoutError, setLogoutError] = useState('');
+  const [initialLoginCredentials, setInitialLoginCredentials] = useState(null);
   const [pathname, setPathname] = useState(window.location.pathname);
 
   const navigate = useCallback((path, replace = false) => {
@@ -46,6 +48,11 @@ export default function App() {
     }
     setPathname(path);
   }, []);
+
+  const selectAuthRole = useCallback((role) => {
+    setInitialLoginCredentials(getTestCredentials(role));
+    navigate(role === 'admin' ? '/admin/login' : '/');
+  }, [navigate]);
 
   useEffect(() => {
     const handlePopState = () => setPathname(window.location.pathname);
@@ -157,15 +164,23 @@ export default function App() {
     return (
       <AdminLoginPage
         navigate={navigate}
+        initialCredentials={initialLoginCredentials}
+        onRoleSwitch={selectAuthRole}
         onBackToJobSeeker={() => navigate('/')}
         onAuthenticated={(authenticatedUser) => {
+          setInitialLoginCredentials(null);
           setUser(authenticatedUser);
           navigate(authenticatedUser.role === 'admin' ? '/admin' : '/');
         }}
       />
     );
   }
-  if (!user) return <AuthPage navigate={navigate} onAuthenticated={(authenticatedUser) => {
+  if (!user) return <AuthPage
+    navigate={navigate}
+    initialCredentials={initialLoginCredentials}
+    onRoleSwitch={selectAuthRole}
+    onAuthenticated={(authenticatedUser) => {
+      setInitialLoginCredentials(null);
     setUser(authenticatedUser);
     setPage('dashboard');
     navigate(authenticatedUser.role === 'admin' ? '/admin' : '/');

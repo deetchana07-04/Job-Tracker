@@ -1,13 +1,20 @@
 import { useEffect, useState } from 'react';
 import { api } from '../api';
+import { getTestCredentials, testAutofillEnabled } from '../testCredentials.js';
 
-export default function AdminLoginPage({ navigate, onAuthenticated, onBackToJobSeeker }) {
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
+export default function AdminLoginPage({
+  navigate,
+  initialCredentials,
+  onRoleSwitch,
+  onAuthenticated,
+}) {
+  const [email, setEmail] = useState(initialCredentials?.email || '');
+  const [password, setPassword] = useState(initialCredentials?.password || '');
   const [error, setError] = useState('');
   const [signupAvailable, setSignupAvailable] = useState(false);
   const [signupAvailabilityError, setSignupAvailabilityError] = useState('');
   const [submitting, setSubmitting] = useState(false);
+  const testCredentials = getTestCredentials('admin');
 
   useEffect(() => {
     let active = true;
@@ -35,6 +42,22 @@ export default function AdminLoginPage({ navigate, onAuthenticated, onBackToJobS
     }
   };
 
+  const autoLogin = async () => {
+    if (!testCredentials) return;
+    setEmail(testCredentials.email);
+    setPassword(testCredentials.password);
+    setError('');
+    setSubmitting(true);
+    try {
+      const { user } = await api.adminLogin(testCredentials);
+      onAuthenticated(user);
+    } catch (requestError) {
+      setError(requestError.message);
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
   return (
     <main className="auth-page admin-login-page">
       <section className="auth-card" aria-labelledby="admin-login-title">
@@ -54,15 +77,23 @@ export default function AdminLoginPage({ navigate, onAuthenticated, onBackToJobS
               required
             />
           </label>
-          <p className="auth-field-action">
-            <button
-              className="auth-link"
-              type="button"
-              onClick={() => setEmail('admin@gmail.com')}
-            >
-              Fill test email
-            </button>
-          </p>
+          {testCredentials && (
+            <p className="auth-field-action">
+              <button
+                className="auth-link"
+                type="button"
+                onClick={autoLogin}
+                disabled={submitting}
+              >
+                Auto Login
+              </button>
+            </p>
+          )}
+          {!testCredentials && testAutofillEnabled && (
+            <p className="auth-field-action auth-test-help">
+              Configure local Admin test credentials to enable autofill.
+            </p>
+          )}
           <label className="auth-field">
             <span>Password</span>
             <input
@@ -88,7 +119,7 @@ export default function AdminLoginPage({ navigate, onAuthenticated, onBackToJobS
           </p>
         )}
         <div className="auth-role-switch" role="group" aria-label="Sign-in role">
-          <button type="button" onClick={onBackToJobSeeker}>Job Seeker</button>
+          <button type="button" onClick={() => onRoleSwitch('jobSeeker')}>Job Seeker</button>
           <button type="button" aria-current="page" disabled>Admin</button>
         </div>
       </section>

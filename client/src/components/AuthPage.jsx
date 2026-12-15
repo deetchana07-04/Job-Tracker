@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { api } from '../api';
+import { getTestCredentials, testAutofillEnabled } from '../testCredentials.js';
 
 const CAREER_STAGES = [
   {
@@ -31,11 +32,16 @@ const CAREER_STAGES = [
   },
 ];
 
-export default function AuthPage({ navigate, onAuthenticated }) {
+export default function AuthPage({
+  navigate,
+  initialCredentials,
+  onRoleSwitch,
+  onAuthenticated,
+}) {
   const [mode, setMode] = useState('login');
   const [name, setName] = useState('');
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
+  const [email, setEmail] = useState(initialCredentials?.email || '');
+  const [password, setPassword] = useState(initialCredentials?.password || '');
   const [confirmPassword, setConfirmPassword] = useState('');
   const [careerStage, setCareerStage] = useState('');
   const [profile, setProfile] = useState({});
@@ -47,6 +53,7 @@ export default function AuthPage({ navigate, onAuthenticated }) {
   const [rememberMe, setRememberMe] = useState(false);
   const isRegistering = mode === 'register';
   const selectedCareerStage = CAREER_STAGES.find((stage) => stage.value === careerStage);
+  const testCredentials = getTestCredentials('jobSeeker');
 
   const switchMode = () => {
     setMode(isRegistering ? 'login' : 'register');
@@ -89,6 +96,22 @@ export default function AuthPage({ navigate, onAuthenticated }) {
         ? await api.register({ name, email, password, careerStage, profile })
         : await api.login({ email, password });
       onAuthenticated(result.user);
+    } catch (requestError) {
+      setError(requestError.message);
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  const autoLogin = async () => {
+    if (!testCredentials) return;
+    setEmail(testCredentials.email);
+    setPassword(testCredentials.password);
+    setError('');
+    setSubmitting(true);
+    try {
+      const { user } = await api.login(testCredentials);
+      onAuthenticated(user);
     } catch (requestError) {
       setError(requestError.message);
     } finally {
@@ -183,15 +206,21 @@ export default function AuthPage({ navigate, onAuthenticated }) {
             />
             {fieldErrors.email && <span className="auth-field-error" id="email-error">{fieldErrors.email}</span>}
           </label>
-          {!isRegistering && (
+          {!isRegistering && testCredentials && (
             <p className="auth-field-action">
-            <button
-              className="auth-link"
-              type="button"
-              onClick={() => setEmail('deetchana.cs23@bitsathy.ac.in')}
-            >
-              Fill test email
-            </button>
+              <button
+                className="auth-link"
+                type="button"
+                onClick={autoLogin}
+                disabled={submitting}
+              >
+                Auto Login
+              </button>
+            </p>
+          )}
+          {!isRegistering && !testCredentials && testAutofillEnabled && (
+            <p className="auth-field-action auth-test-help">
+              Configure local Job Seeker test credentials to enable autofill.
             </p>
           )}
           <label className="auth-field">
@@ -277,7 +306,7 @@ export default function AuthPage({ navigate, onAuthenticated }) {
         </p>
         <div className="auth-role-switch" role="group" aria-label="Sign-in role">
           <button type="button" aria-current="page" disabled>Job Seeker</button>
-          <button type="button" onClick={() => navigate('/admin/login')}>Admin</button>
+          <button type="button" onClick={() => onRoleSwitch('admin')}>Admin</button>
         </div>
       </section>
     </main>

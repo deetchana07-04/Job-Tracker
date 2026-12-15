@@ -123,6 +123,14 @@ the app; outbound email delivery is not configured.
 cd server && npm test
 ```
 
+### Development test sign-in buttons
+
+The one-click sign-in buttons are enabled only by the Vite development server.
+The local `client/.env.local` file configures the test account emails and
+passwords. These values are exposed to the development browser, so use
+disposable test accounts only and never production credentials. Restart the
+client dev server after changing the file.
+
 ## Screenshots
 _Add screenshots / GIF here (dashboard, add form, filtered view)._
 

@@ -72,6 +72,7 @@ input:focus, select:focus, textarea:focus { outline: 2px solid #c7d2fe; border-c
 .auth-show-password { position: absolute; top: 50%; right: 9px; padding: 3px; transform: translateY(-50%); border: 0; background: transparent; color: #245c98; font: inherit; font-size: .82rem; cursor: pointer; }
 .auth-field-error { color: #b42318; font-size: .78rem; }
 .auth-field-action { margin: -10px 0 0; text-align: right; }
+.auth-test-help { color: #697586; font-size: .78rem; }
 .auth-options { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
 .auth-remember { display: inline-flex; align-items: center; gap: 7px; color: #424b57; font-size: .86rem; cursor: pointer; }
 .auth-remember input { width: 15px; height: 15px; margin: 0; accent-color: #2867a7; }
