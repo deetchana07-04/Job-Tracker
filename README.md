@@ -122,7 +122,6 @@ cd ../client
 npm install
 ```
 
-> Update the folder names above if your actual project uses different names.
 
 ### Step 4: Configure Environment Variables
 Create a `.env` file in the backend folder and configure your MongoDB connection and other required environment variables.
@@ -135,7 +134,6 @@ MONGO_URI=your_mongodb_connection_string
 JWT_SECRET=your_secret_key
 ```
 
-Do not upload your actual `.env` file or secret keys to GitHub.
 
 ### Step 5: Run the Application
 Start the backend:
@@ -154,7 +152,6 @@ npm run dev
 
 Open the local frontend URL displayed in your terminal (commonly `http://localhost:5173` for Vite).
 
-> Make sure the commands and folder names match your project's actual configuration.
 
 ### Admin Account Setup
 Open `/admin/signup` to create the first Admin account, then sign in at `/admin/login`. The signup endpoint allows only one Admin account. No email delivery configuration is required.
@@ -186,15 +183,13 @@ screenshots/
 ### Project Demonstration
 
 - GitHub Repository: [https://github.com/deetchana07-04/Job-Tracker](https://github.com/deetchana07-04/Job-Tracker)
-- Live Application: Add your deployed application URL here.
-- Demo Video: Add your demonstration video link here.
+
 
 ## 7. AI Development Experience – Code0
 During the development of JobTrack, AI assistance through Code0 was used to support the development process, understand implementation requirements, and improve the application.
 
 The experience helped with breaking down requirements into smaller tasks, developing UI components, improving application workflows, and resolving development issues.
 
-**Note:** Update this section to reflect the Code0 features and assistance you actually used.
 
 ## 8. Specific Tasks Where Code0 Was Used
 Mention only the tasks you actually completed using Code0. Examples to verify:
